@@ -21,7 +21,7 @@ export default function Hero() {
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-foreground sm:text-xl">{description}</p>
             <p className="mt-4 max-w-xl font-display text-xl italic leading-relaxed text-accent sm:text-[1.4rem]">{now}</p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 text-base font-medium">
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4 sm:gap-x-7 text-base font-medium">
               <a
                 href={RESUME_URL}
                 className="bg-foreground px-5 py-3 text-background transition-colors duration-200 hover:bg-accent"
@@ -40,11 +40,11 @@ export default function Hero() {
           <Image
             src={image.src}
             alt={image.alt}
-            width={1099}
-            height={1280}
+            width={1029}
+            height={1198}
             priority
-            sizes="(min-width: 768px) 19rem, 60vw"
-            className="w-[60%] md:w-full"
+            sizes="(min-width: 768px) 19rem, 90vw"
+            className="aspect-square w-full object-cover object-[50%_70%] md:aspect-auto"
           />
         </div>
 

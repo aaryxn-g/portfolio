@@ -66,6 +66,16 @@ body {
   clip-path: inset(0 100% 0 0);
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+dd {
+  text-wrap: pretty;
+}
+
 .photo {
   overflow: hidden;
 }
@@ -85,24 +95,31 @@ body {
 
 /* Diagrams drawn on white: flip them to dark while keeping their hues. */
 .diagram-dark {
-  filter: invert(0.93) hue-rotate(180deg);
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
 }
 
 /* Result charts (inline SVG) */
+.figure {
+  container-type: inline-size;
+}
 .figure svg {
   width: 100%;
   height: auto;
   font-family: var(--font-sans);
 }
 .figure text {
-  font-size: 15px;
+  font-size: 16px;
   fill: var(--foreground);
 }
 .figure .num {
   font-weight: 600;
 }
+.figure .chart-small text {
+  font-size: 15px;
+}
 .figure .chart-axis {
-  font-size: 14px;
+  font-size: 15px;
   fill: var(--muted);
 }
 .figure figcaption {
@@ -140,7 +157,7 @@ body {
 .figure .chart-small {
   display: none;
 }
-@media (max-width: 640px) {
+@container (max-width: 500px) {
   .figure .chart-large {
     display: none;
   }

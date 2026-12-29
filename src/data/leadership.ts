@@ -33,7 +33,7 @@ export const ACHIEVEMENTS = [
 export const ACHIEVEMENT_PHOTOS = [
   { src: "/images/achievement-alibaba.jpg", alt: "Aaryan and two teammates with certificates at the Alibaba Cloud hackathon", ratio: 1280 / 853 },
   { src: "/images/achievement-ieee.jpg", alt: "Aaryan presenting at the IEEE Sustainathon", ratio: 720 / 600 },
-  { src: "/images/achievement-spandan.jpg", alt: "The team presenting market research online for SPANDAN", ratio: 2 },
+  { src: "/images/achievement-spandan.jpg", alt: "The team presenting market research online for SPANDAN", ratio: 1280 / 464 },
 ];
 
 export const LEADERSHIP = [
@@ -54,7 +54,7 @@ export const LEADERSHIP = [
 ];
 
 export const EARLIER_ROLES = [
-  { years: "2025 to 2026", text: "Vice President, The M.A.D Club. Marketing Secretary, ACM BPDC. Head of PR and Sponsorship, E-Cell BPDC." },
+  { years: "2025 to 2026", text: "Vice President, The M.A.D Club. Marketing Secretary, ACM BPDC. Head of PR and Sponsorship, E-\u2060Cell BPDC." },
   { years: "2024 to 2025", text: "General Secretary, The M.A.D Club. Marketing Executive, ACM BPDC." },
   { years: "2023 to 2024", text: "Sponsorship Executive, BITS Pilani Dubai Campus." },
 ];

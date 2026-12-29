@@ -65,10 +65,10 @@ export default function Projects() {
             <Image
               src="/images/project-metro.jpg"
               alt="The app's map of the Tokyo Metro, with five colored lines"
-              width={785}
-              height={630}
-              sizes="(min-width: 1024px) 26rem, 90vw"
-              className="diagram-dark h-auto w-full max-w-md"
+              width={777}
+              height={540}
+              sizes="(min-width: 1024px) 34rem, 90vw"
+              className="diagram-dark h-auto w-full"
             />
           </ProjectCard>
         </div>

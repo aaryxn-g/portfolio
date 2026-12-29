@@ -27,7 +27,7 @@ export default function LeadershipAchievements() {
         <div className="mt-8 flex flex-col gap-4 sm:flex-row">
           {ACHIEVEMENT_PHOTOS.map((photo) => (
             <div key={photo.src} className="photo relative w-full" style={{ aspectRatio: photo.ratio, flex: `${photo.ratio} 1 0%` }}>
-              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 640px) 33vw, 90vw" className="object-cover" />
+              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1200px) 34rem, (min-width: 640px) 45vw, 90vw" className="object-cover" />
             </div>
           ))}
         </div>
@@ -42,7 +42,7 @@ export default function LeadershipAchievements() {
                   src={entry.image.src}
                   alt={entry.image.alt}
                   fill
-                  sizes="(min-width: 768px) 33rem, 90vw"
+                  sizes="(min-width: 1200px) 35rem, (min-width: 768px) 45vw, 90vw"
                   className="object-cover"
                 />
               </div>
@@ -56,7 +56,7 @@ export default function LeadershipAchievements() {
         <h3 className="mt-12 text-lg font-medium text-foreground">Earlier roles</h3>
         <dl className="mt-3">
           {EARLIER_ROLES.map((row) => (
-            <div key={row.years} className="grid gap-x-8 border-t border-border py-3 sm:grid-cols-[10rem_1fr]">
+            <div key={row.years} className="grid gap-x-8 border-t border-border py-3 sm:grid-cols-[8rem_1fr]">
               <dt className="text-base text-muted">{row.years}</dt>
               <dd className="text-base text-foreground/90">{row.text}</dd>
             </div>
