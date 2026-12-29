@@ -1,181 +1,77 @@
-export interface ProjectMetric {
-  label: string;
-  value: string;
-}
-
 export interface ProjectEntry {
   id: string;
-  index: string;
   title: string;
-  category: string;
-  tier: "featured" | "supporting";
-  date?: string;
-  context?: string;
-  description?: string;
-  tagline?: string[];
-  bullets?: string[];
-  metric?: ProjectMetric;
-  benchmarks?: ProjectMetric[];
-  technologies?: string[];
-  link?: string;
-  /** Widens the image column within the featured card for extra visual prominence. */
-  imageProminence?: "large";
-  /** Optional: a featured card without an image splits its text across both columns. */
-  image?: {
-    src: string;
-    alt: string;
-    caption: string;
-    // Matches the source image's actual pixel dimensions.
-    aspectRatio: string;
-    fit?: "cover" | "contain";
-  };
+  /** Who it was done with, and when. */
+  meta: string;
+  paragraphs: string[];
+  technologies: string;
+  link?: { label: string; href: string };
 }
 
-export const PROJECTS_CONTENT = {
-  sectionLabel: {
-    index: "04",
-    label: "Projects",
+/** Charts and images for each project are placed in components/Projects.tsx. */
+export const PROJECTS: Record<"propnet" | "fairness" | "quantum" | "biomarkers" | "malware" | "metro", ProjectEntry> = {
+  propnet: {
+    id: "propnet",
+    title: "Spotting misinformation by how it spreads",
+    meta: "PropNet, team of four, Jan to Apr 2026",
+    paragraphs: [
+      "False stories can be written to sound real, but they still get shared differently. PropNet reads the sharing tree behind a story together with the tweets in it, and learns how much weight to give each.",
+      "It scored a ROC-AUC of 0.989 on the UPFD benchmark, against 0.973 for a text-only BERT model. We also built a web demo that classifies unseen stories live.",
+    ],
+    technologies: "Graph attention networks, DistilBERT, PyTorch, Flask, D3",
+    link: { label: "PropNet on GitHub", href: "https://github.com/f20230198-art/Graph-Based_Misinfo_detection" },
   },
-  heading: ["Selected", "Work"],
-  projects: [
-    {
-      id: "colorectal-biomarkers",
-      index: "01",
-      title: "Identification of Biomarkers in Colorectal Cancer using AI/ML",
-      category: "Research",
-      tier: "featured",
-      date: "Aug 2026 – Present",
-      context: "Lab Research, BITS Pilani Dubai · Supervisor: Dr. Neeru Sood",
-      tagline: ["Biomarkers in", "Colorectal Cancer"],
-      description:
-        "An ongoing lab research project that applies machine learning to gene-expression data to look for biological markers of colorectal cancer. The emphasis is on interpretable models, so that each prediction can be explained and candidate markers can be prioritized for biological follow-up.",
-      technologies: ["Machine Learning", "Bioinformatics", "Gene Expression", "Interpretable AI"],
+  fairness: {
+    id: "demographic-fairness",
+    title: "Making a face classifier fairer",
+    meta: "Lab research with Prof. Shivang Agarwal, Jul 2025 to Jan 2026",
+    paragraphs: [
+      "Trained the usual way on the UTKFace dataset, the model got 90% of Caucasian faces right but only 26% of African American faces.",
+      "I built a training pipeline with balanced sampling, a constraint that evens out error rates, and a minimum accuracy for every group. All five groups improved, and the widest gap fell from 69 points to 45. That gap is still large, and closing it further is the open problem.",
+    ],
+    technologies: "Deep learning, constrained optimization, equalized odds",
+    link: {
+      label: "Fairness project on GitHub",
+      href: "https://github.com/aaryxn-g/Mitigating-Demographic-Bias-in-Face-Recognition-Systems",
     },
-    {
-      id: "quantum-mas",
-      index: "02",
-      title: "Quantum Multi-Agent Systems Research",
-      category: "Research",
-      tier: "featured",
-      date: "Feb 2026 – Jul 2026",
-      context: "Lab Research, BITS Pilani Dubai · Supervisor: Dr. Elakkiya Rajasekar",
-      tagline: ["Cross-Layer Quantum", "Agent Coordination"],
-      description:
-        "A lab research project studying how existing quantum-networking and distributed multi-agent approaches break down once agents need to coordinate through shared entanglement. The work combines ideas across both fields into a single cross-layer architecture, formulates scheduling constraints and a decoherence-aware routing layer to make that coordination reliable, and evaluates the resulting approach against standard baselines.",
-      bullets: [
-        "Co-developed a cross-layer quantum network architecture for distributed AI agents coordinating via shared quantum entanglement, with a focus on hardware-aware resource scheduling.",
-        "Built formal scheduling constraints to prevent simultaneous destructive measurements and designed a routing layer that prunes network paths before qubit decoherence.",
-        "Delivered up to 4× improvement in coordination correctness in environments where standard baselines collapsed entirely.",
-      ],
-      metric: { label: "Coordination Correctness", value: "4× Improvement" },
-      technologies: ["Quantum Networking", "Distributed AI", "Resource Scheduling", "Routing"],
-      image: {
-        src: "/images/project-quantum.jpg",
-        alt: "Quantum Multi-Agent Systems architecture diagram",
-        caption: "Quantum / Multi-Agent",
-        aspectRatio: "893 / 445",
-        fit: "contain",
-      },
-    },
-    {
-      id: "demographic-fairness",
-      index: "03",
-      title: "Demographic Fairness in Face Recognition Systems",
-      category: "Research",
-      tier: "featured",
-      date: "Jul 2025 – Jan 2026",
-      context: "Lab Research, BITS Pilani Dubai · Supervisor: Prof. Shivang Agarwal",
-      tagline: ["Fairness-Aware", "Face Recognition"],
-      bullets: [
-        "Investigated racial bias in face recognition models using the UTKFace dataset; identified per-group accuracy gaps of up to 68% between majority and minority classes.",
-        "Designed a fairness-aware training pipeline combining balanced sampling, constrained optimization for equalized odds, and a minimum accuracy guardrail.",
-        "Reduced demographic accuracy disparity by approximately 33.8%, improved overall accuracy by 38.9%, and achieved up to 131% performance lift for underrepresented groups.",
-      ],
-      benchmarks: [
-        { label: "Disparity Reduction", value: "33.8%" },
-        { label: "Accuracy Improvement", value: "38.9%" },
-        { label: "Underrepresented-Group Lift", value: "up to 131%" },
-      ],
-      technologies: ["Machine Learning", "Fairness in AI", "Face Recognition", "Optimization"],
-      link: "https://github.com/aaryxn-g/Mitigating-Demographic-Bias-in-Face-Recognition-Systems",
-      image: {
-        src: "/images/project-fairness.jpg",
-        alt: "Demographic Fairness project flowchart",
-        caption: "Fairness / Balance",
-        aspectRatio: "1280 / 871",
-        fit: "contain",
-      },
-    },
-    {
-      id: "propnet",
-      index: "04",
-      title: "PropNet: Graph-Based Misinformation Detection",
-      category: "Research",
-      tier: "featured",
-      date: "Jan 2026 – Apr 2026",
-      tagline: ["Graph-Based", "Misinformation Detection"],
-      bullets: [
-        "Co-built a hybrid Graph Attention Network that classifies news as real or fake from social-media propagation structure rather than article text, fusing GAT-based propagation-tree embeddings with 7 hand-crafted structural motif features via a learned attention gate.",
-        "Achieved ROC-AUC of 0.989 ± 0.004 on the 5-seed pooled UPFD benchmark, beating text-only BERT (0.973) and graph-only (0.725) baselines; shipped an interactive Flask + D3 web demo for live inference on held-out test graphs.",
-      ],
-      metric: { label: "ROC-AUC", value: "0.989 ± 0.004" },
-      benchmarks: [
-        { label: "BERT", value: "0.973" },
-        { label: "Graph Baseline", value: "0.725" },
-      ],
-      technologies: ["Graph Neural Networks", "GAT", "NLP", "Flask", "D3"],
-      link: "https://github.com/f20230198-art/Graph-Based_Misinfo_detection",
-      imageProminence: "large",
-      image: {
-        src: "/images/project-propnet.jpg",
-        alt: "PropNet graph-based misinformation detection training and validation charts",
-        caption: "Graph / Propagation",
-        aspectRatio: "1087 / 408",
-        fit: "contain",
-      },
-    },
-    {
-      id: "malware-traffic",
-      index: "05",
-      title: "Malware Traffic Classification",
-      category: "Technical",
-      tier: "supporting",
-      date: "Sep 2025 – Dec 2025",
-      bullets: [
-        "Built an ML pipeline to tell three spyware variants apart using the Spyware-TIBS dataset (850 samples, 55 behavioral features), comparing Decision Tree, KNN, Naive Bayes, SVM, and Gradient Boosting.",
-        "SVM reached the best accuracy at 82.9%. Also compared five clustering methods on the same data to see how well the variants separate without labels.",
-      ],
-      technologies: ["Machine Learning", "Malware Analysis", "SVM", "Gradient Boosting", "Clustering"],
-      image: {
-        src: "/images/project-malware.jpg",
-        alt: "Malware Traffic Classification report visual",
-        caption: "Traffic / Classification",
-        aspectRatio: "623 / 851",
-        fit: "contain",
-      },
-    },
-    {
-      id: "tokyo-metro",
-      index: "06",
-      title: "Optimizing Urban Mobility: Pathfinding in Tokyo Metro Network",
-      category: "Software Engineering",
-      tier: "supporting",
-      date: "Sep 2024 – Nov 2024",
-      bullets: [
-        "Built a Java Swing metro navigation app using Dijkstra's Algorithm for shortest-path computation with a real-time GUI.",
-      ],
-      technologies: ["Java", "Dijkstra's Algorithm", "Graph Algorithms", "GUI Development"],
-      image: {
-        src: "/images/project-metro.jpg",
-        alt: "Tokyo Metro Navigation application visual",
-        caption: "Metro / Routing",
-        aspectRatio: "785 / 630",
-        fit: "contain",
-      },
-    },
-  ],
-} satisfies {
-  sectionLabel: { index: string; label: string };
-  heading: string[];
-  projects: ProjectEntry[];
+  },
+  quantum: {
+    id: "quantum-mas",
+    title: "Coordinating AI agents over quantum networks",
+    meta: "Lab research with Dr. Elakkiya Rajasekar, Feb to Jul 2026",
+    paragraphs: [
+      "Agents that share entangled qubits can coordinate in ways ordinary networks can't, but qubits decay quickly and measuring one destroys its state.",
+      "I co-developed a network design that plans around both limits. It schedules measurements so agents don't destroy each other's state, and drops routes whose qubits would decay before they could be used. We tested it in simulation against standard scheduling.",
+    ],
+    technologies: "Quantum networking, distributed AI, resource scheduling",
+  },
+  biomarkers: {
+    id: "colorectal-biomarkers",
+    title: "Finding biomarkers for colorectal cancer",
+    meta: "Lab research with Dr. Neeru Sood, since Aug 2026",
+    paragraphs: [
+      "I'm applying machine learning to gene-expression data to look for biological markers of colorectal cancer, using models whose predictions can be explained. The work is ongoing and unpublished, so I'm keeping the details short here.",
+    ],
+    technologies: "Machine learning, bioinformatics",
+  },
+  malware: {
+    id: "malware-traffic",
+    title: "Telling spyware variants apart",
+    meta: "Team project, Sep to Dec 2025",
+    paragraphs: [
+      "We compared five classifiers on 850 samples from three spyware variants. The most accurate model was a poor choice: SVM reached 82.9% but caught only 1 of the 30 test samples of the rarest variant.",
+    ],
+    technologies: "scikit-learn, classification, clustering",
+    link: { label: "Spyware project on GitHub", href: "https://github.com/aaryxn-g/Malware-Traffic-Classification" },
+  },
+  metro: {
+    id: "tokyo-metro",
+    title: "Tokyo Metro route finder",
+    meta: "Java desktop app, Sep to Nov 2024",
+    paragraphs: [
+      "Pick two stations and the app draws a route between them. It chooses each next stop by track distance, distance left to the destination and a penalty for changing lines. That makes it quick, though the route isn't always the shortest one.",
+    ],
+    technologies: "Java, Swing, graph search",
+    link: { label: "Metro app on GitHub", href: "https://github.com/aaryxn-g/Metro-Tokyo" },
+  },
 };

@@ -35,18 +35,18 @@ export default function Navbar() {
   const contactLink = NAV_LINKS[NAV_LINKS.length - 1];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 sm:px-6">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b px-6 transition-colors duration-300 sm:px-10 lg:px-16 ${
+        scrolled ? "border-border bg-background" : "border-transparent"
+      }`}
+    >
       <nav
         aria-label="Primary"
-        className={`relative z-50 flex w-full max-w-5xl items-center justify-between rounded-full border transition-all duration-300 ${
-          scrolled
-            ? "border-border bg-background/80 px-5 py-2.5 backdrop-blur-md"
-            : "border-transparent bg-transparent px-2 py-3"
-        }`}
+        className="relative z-50 mx-auto flex w-full max-w-6xl items-center justify-between py-3.5"
       >
         <a
           href="#"
-          className="font-sans text-sm font-medium uppercase tracking-[0.15em] text-foreground"
+          className="text-base font-medium text-foreground"
         >
           {BRAND_NAME}
         </a>
@@ -56,7 +56,7 @@ export default function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="font-mono text-xs uppercase tracking-[0.08em] text-muted transition-colors duration-200 hover:text-foreground"
+                className="text-[0.9375rem] text-muted transition-colors duration-200 hover:text-foreground"
               >
                 {link.label}
               </a>
@@ -66,7 +66,7 @@ export default function Navbar() {
 
         <a
           href={contactLink.href}
-          className="hidden font-mono text-xs uppercase tracking-[0.08em] text-muted transition-colors duration-200 hover:text-foreground md:block"
+          className="hidden text-[0.9375rem] text-muted transition-colors duration-200 hover:text-foreground md:block"
         >
           {contactLink.label}
         </a>
@@ -118,7 +118,7 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.05 + index * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                className="font-mono text-2xl uppercase tracking-[0.08em] text-foreground transition-colors duration-200 hover:text-accent"
+                className="font-display text-3xl text-foreground transition-colors duration-200 hover:text-accent"
               >
                 {link.label}
               </motion.a>

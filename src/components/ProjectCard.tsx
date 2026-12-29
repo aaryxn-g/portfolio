@@ -1,83 +1,46 @@
-"use client";
-
-import { motion } from "motion/react";
-import ProjectImage from "@/components/ProjectImage";
+import type { ReactNode } from "react";
 import type { ProjectEntry } from "@/data/projects";
 
 interface ProjectCardProps {
   project: ProjectEntry;
-  total: number;
-  size?: "md" | "sm";
+  /** Chart, table or image. Sits beside the text, or below it when `stacked`. */
+  children?: ReactNode;
+  stacked?: boolean;
 }
 
-export default function ProjectCard({ project, total, size = "md" }: ProjectCardProps) {
-  const isMd = size === "md";
-
+export default function ProjectCard({ project, children, stacked = false }: ProjectCardProps) {
   return (
-    <motion.article
-      initial="rest"
-      whileHover="hover"
-      className="group flex flex-col gap-6 border border-border p-6 transition-colors duration-300 hover:border-accent/40 sm:p-8"
+    <article
+      id={project.id}
+      className={`grid scroll-mt-28 content-start gap-8 border-t border-border pt-8 ${
+        stacked || !children ? "" : "lg:grid-cols-2 lg:items-start lg:gap-16"
+      }`}
     >
-      <div className="flex flex-col gap-4">
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted transition-transform duration-300 group-hover:translate-x-0.5">
-          <span className="text-accent">{project.index}</span> / {String(total).padStart(2, "0")} · {project.category}
-          {project.date ? ` · ${project.date}` : ""}
-        </p>
-
+      <div>
         <h3
-          className={`font-medium uppercase leading-tight tracking-tight text-foreground ${
-            isMd ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
+          className={`font-display font-medium leading-tight tracking-tight text-foreground ${
+            stacked ? "text-2xl" : "text-[clamp(1.6rem,3vw,2.25rem)]"
           }`}
         >
           {project.title}
         </h3>
-
-        {project.description ? (
-          <p className={`leading-relaxed text-muted ${isMd ? "text-sm sm:text-base" : "text-sm"}`}>
-            {project.description}
-          </p>
-        ) : null}
-
-        {project.bullets?.length ? (
-          <ul className="flex flex-col gap-2">
-            {project.bullets.map((bullet) => (
-              <li key={bullet} className={`flex gap-3 leading-relaxed text-muted ${isMd ? "text-sm sm:text-base" : "text-sm"}`}>
-                <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                {bullet}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        {project.metric ? (
-          <div className="flex flex-col gap-0.5">
-            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
-              {project.metric.label}
-            </span>
-            <span className={`font-medium text-foreground ${isMd ? "text-xl sm:text-2xl" : "text-lg"}`}>
-              {project.metric.value}
-            </span>
-          </div>
-        ) : null}
-
-        {project.technologies?.length ? (
-          <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">
-            {project.technologies.join(" · ")}
-          </p>
+        <p className="mt-2 text-base text-muted">{project.meta}</p>
+        <div className="mt-5 flex max-w-xl flex-col gap-4 text-[1.0625rem] leading-relaxed text-foreground/90">
+          {project.paragraphs.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </div>
+        <p className="mt-5 max-w-xl text-[0.9375rem] text-muted">{project.technologies}</p>
+        {project.link ? (
+          <a
+            href={project.link.href}
+            className="mt-5 inline-block border-b border-foreground/40 pb-0.5 font-medium text-foreground transition-colors duration-200 hover:border-accent hover:text-accent"
+          >
+            {project.link.label}
+          </a>
         ) : null}
       </div>
-
-      {project.image ? (
-        <ProjectImage
-          src={project.image.src}
-          alt={project.image.alt}
-          caption={project.image.caption}
-          aspectRatio={project.image.aspectRatio}
-          fit={project.image.fit}
-          sizes="(min-width: 768px) 45vw, 100vw"
-        />
-      ) : null}
-    </motion.article>
+      {children}
+    </article>
   );
 }

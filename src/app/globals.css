@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #08090b;
+  --background: #0d0e10;
   --foreground: #f5f5f5;
-  --muted: #a1a1aa;
-  --border: rgba(245, 245, 245, 0.12);
-  --accent: #7c5cff;
+  --muted: #aeb1b8;
+  --border: rgba(245, 245, 245, 0.16);
+  --accent: #9ccbea;
 }
 
 @theme inline {
@@ -15,7 +15,6 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --font-sans: var(--font-plex-sans);
-  --font-mono: var(--font-plex-mono);
   --font-display: var(--font-fraunces);
 }
 
@@ -35,198 +34,74 @@ body {
   border-radius: 2px;
 }
 
-/* Ambient background system: a faint technical grid plus a quiet layer of
-   notation drawn from the actual research (see BackgroundSystem.tsx). No
-   glow, no orb — the grid and parallax layer are the only moving parts, and
-   the parallax shift is small enough to read as presence, not decoration. */
-.bg-grid-layer {
-  background-image:
-    linear-gradient(to right, rgba(245, 245, 245, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 245, 245, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 120% 90% at 50% 25%, black 40%, transparent 100%);
-  mask-image: radial-gradient(ellipse 120% 90% at 50% 25%, black 40%, transparent 100%);
+/* Diagrams drawn on white: flip them to dark while keeping their hues. */
+.diagram-dark {
+  filter: invert(0.93) hue-rotate(180deg);
 }
 
-.bg-parallax-layer {
-  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
-  transition: transform 0.5s ease-out;
-  will-change: transform;
+/* Result charts (inline SVG) */
+.figure svg {
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
 }
-
-/* Faint cursor-follow illumination, driven by a Motion spring in
-   BackgroundSystem.tsx. Hidden outright (not just left static) on touch
-   devices and for reduced-motion users, since a fine pointer is what gives
-   it meaning. */
-@media (pointer: coarse) {
-  .bg-light-layer {
+.figure text {
+  font-size: 15px;
+  fill: var(--foreground);
+}
+.figure .num {
+  font-weight: 600;
+}
+.figure .chart-axis {
+  font-size: 14px;
+  fill: var(--muted);
+}
+.figure figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.chart-rule,
+.range .track {
+  stroke: rgba(245, 245, 245, 0.16);
+  stroke-width: 1;
+}
+.slope path,
+.range path:not(.track) {
+  stroke: #71767f;
+  stroke-width: 3;
+}
+.slope circle,
+.range circle {
+  fill: #8d929b;
+}
+.slope-key path,
+.range-key path:not(.track) {
+  stroke: var(--accent);
+  stroke-width: 6;
+}
+.slope-key circle,
+.range-key circle {
+  fill: var(--accent);
+}
+.slope-key text {
+  font-weight: 600;
+}
+.figure .chart-small {
+  display: none;
+}
+@media (max-width: 640px) {
+  .figure .chart-large {
     display: none;
   }
-}
-
-.bg-code-fragment {
-  position: absolute;
-  white-space: nowrap;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  color: rgba(245, 245, 245, 0.045);
-  user-select: none;
-}
-
-.bg-graph {
-  color: rgba(245, 245, 245, 0.35);
-}
-
-.bg-node {
-  animation: node-breathe 9s ease-in-out infinite;
-}
-
-@keyframes node-breathe {
-  0%,
-  100% {
-    opacity: 0.12;
+  .figure .chart-small {
+    display: block;
   }
-  50% {
-    opacity: 0.4;
-  }
-}
-
-/* Thin scroll progress indicator, pure CSS via scroll-driven animation.
-   Degrades gracefully to a static, invisible bar where unsupported. */
-.scroll-progress-bar {
-  transform-origin: left;
-  transform: scaleX(0);
-}
-
-@supports (animation-timeline: scroll()) {
-  .scroll-progress-bar {
-    animation: scroll-progress linear both;
-    animation-timeline: scroll(root);
-  }
-}
-
-@keyframes scroll-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes signal-pulse {
-  0%,
-  100% {
-    opacity: 0.5;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
-
-.signal-dot {
-  animation: signal-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes portrait-settle {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.02);
-  }
-}
-
-.portrait-settle {
-  animation: portrait-settle 4s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
-}
-
-@media (max-width: 767px) {
-  .bg-graph,
-  .bg-code-fragment {
-    display: none;
-  }
-}
-
-@keyframes scroll-bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(6px);
-  }
-}
-
-.scroll-indicator {
-  display: inline-block;
-  animation: scroll-bounce 2s ease-in-out infinite;
-}
-
-/* Scroll-triggered reveal, used by sections below the Hero */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.scroll-reveal-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .scroll-indicator {
-    animation: none;
-  }
-
-  .scroll-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .bg-node,
-  .signal-dot {
-    animation: none;
-    opacity: 0.3;
-  }
-
-  .bg-parallax-layer {
-    transform: none;
-    transition: none;
-  }
-
-  .bg-light-layer {
-    display: none;
-  }
-
-  .scroll-progress-bar {
-    animation: none;
-  }
-
-  .portrait-settle {
-    animation: none;
-  }
-
-  /* SMIL animations (the graph's traveling pulse dots) don't respond to this
-     media query on their own, so hide them directly instead. */
-  .bg-pulse {
-    display: none;
   }
 }

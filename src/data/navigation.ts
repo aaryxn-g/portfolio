@@ -6,10 +6,9 @@ export interface NavLink {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Achievements", href: "#achievements" },
+  { label: "Experience", href: "#experience" },
+  { label: "Competitions", href: "#achievements" },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];

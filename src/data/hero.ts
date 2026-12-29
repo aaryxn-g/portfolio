@@ -1,22 +1,16 @@
 export const HERO_CONTENT = {
-  sectionLabel: {
-    index: "01",
-    label: "Introduction",
-  },
   firstName: "Aaryan",
   lastName: "Gupta",
-  subtitle: "Computer Science · AI · Emerging Technology",
   description:
-    "I explore machine learning, emerging technology, and technical ideas, turning them into working projects and practical applications.",
-  currently: {
-    label: "Currently",
-    lines: ["Researching", "AI for Colorectal", "Cancer Biomarkers"],
-  },
-  scrollLabel: "Scroll to explore",
+    "I build machine learning models and look closely at what they get wrong. I'm a final-year computer science student at BITS Pilani, Dubai, with a CGPA of 9.4 out of 10.",
+  now: "Right now I'm researching biomarkers for colorectal cancer.",
+  highlights: [
+    { value: "0.989", text: "ROC-AUC for PropNet, a misinformation detector", href: "#propnet" },
+    { value: "26% to 61%", text: "accuracy for African American faces after fairness-aware training", href: "#demographic-fairness" },
+    { value: "2 first places", text: "and two more podiums in UAE competitions", href: "#achievements" },
+  ],
   image: {
     src: "/images/hero.jpg",
-    alt: "Portrait of Aaryan Gupta",
-    // Matches the source photo's actual 1099 x 1280 pixel dimensions.
-    aspectRatio: "1099 / 1280",
+    alt: "Aaryan Gupta in a dark suit on a staircase",
   },
 };

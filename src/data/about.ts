@@ -1,33 +1,17 @@
 export const ABOUT_CONTENT = {
-  sectionLabel: {
-    index: "02",
-    label: "About",
-  },
-  heading: ["A little", "About me."],
   paragraphs: [
-    "I'm Aaryan Gupta, a Computer Science undergraduate at BITS Pilani, Dubai Campus.",
-    "My interests sit at the intersection of machine learning, intelligent computing, data, and emerging technology. I enjoy working on problems that require technical depth while still leading to something practical. From graph-based learning and intelligent agents to quantum networking, I like taking ideas from their underlying concepts and turning them into things that can be explored, tested, and built.",
+    "Most of my projects start with a model that looks good on paper. I like finding out where it stops working, whether that's one group of faces, one rare type of spyware or a network that loses its data too fast, and then fixing that part.",
+    "Outside the lab I run a student club, help run another, and enter a lot of case competitions and hackathons.",
   ],
-  education: {
-    label: "Education",
-    degree: "B.E. Computer Science",
-    school: "BITS Pilani, Dubai Campus",
-    date: "Sep 2023 – Jun 2027 (Expected)",
-    cgpa: "CGPA 9.4 / 10",
-  },
-  exploringLabel: "Currently Exploring",
-  interests: [
-    "Machine Learning",
-    "Distributed AI",
-    "Quantum Networking",
-    "Generative AI",
-    "Data",
-    "Blockchain",
+  image: { src: "/images/about.jpg", alt: "Aaryan holding three certificates in a university lobby" },
+  facts: [
+    { name: "Education", text: "B.E. Computer Science, BITS Pilani, Dubai Campus. Sep 2023 to Jun 2027 (expected). CGPA 9.4 out of 10." },
+    { name: "Languages", text: "Python, C, C++, Java, SQL, JavaScript, HTML, R" },
+    { name: "Machine learning", text: "PyTorch, TensorFlow and Keras, scikit-learn, XGBoost, OpenCV, NumPy, pandas, Matplotlib, Seaborn" },
+    { name: "Building and data", text: "Flask, Streamlit, Node.js, Express, MySQL, MongoDB, Git" },
+    {
+      name: "Courses",
+      text: "AWS: AI Practitioner, generative AI, ML solutions, foundation models, and AI security and governance learning plans. DeepLearning.AI and Stanford: Supervised Machine Learning. IBM: Python for Data Science and AI, Generative AI, Introduction to SQL.",
+    },
   ],
-  image: {
-    src: "/images/about.jpg",
-    alt: "Aaryan Gupta",
-    // Matches the source photo's actual 720 x 1280 pixel dimensions (portrait).
-    aspectRatio: "720 / 1280",
-  },
 };
