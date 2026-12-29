@@ -30,10 +30,6 @@ export interface ProjectEntry {
   };
 }
 
-// TODO: replace with the real PropNet project/demo URL once confirmed.
-export const PROJECT_LINK_PLACEHOLDER =
-  "https://github.com/REPLACE_WITH_PROPNET_PROJECT_LINK";
-
 export const PROJECTS_CONTENT = {
   sectionLabel: {
     index: "04",
@@ -47,7 +43,7 @@ export const PROJECTS_CONTENT = {
       title: "Quantum Multi-Agent Systems Research",
       category: "Research",
       tier: "featured",
-      date: "2025 — Present",
+      date: "2025 – Present",
       context: "Lab Research, BITS Pilani Dubai · Supervisor: Dr. Elakkiya Rajasekar",
       tagline: ["Cross-Layer Quantum", "Agent Coordination"],
       description:
@@ -73,7 +69,7 @@ export const PROJECTS_CONTENT = {
       title: "Demographic Fairness in Face Recognition Systems",
       category: "Research",
       tier: "featured",
-      date: "Jul 2025 — Jan 2026",
+      date: "Jul 2025 – Jan 2026",
       context: "Lab Research, BITS Pilani Dubai · Supervisor: Prof. Shivang Agarwal",
       tagline: ["Fairness-Aware", "Face Recognition"],
       bullets: [
@@ -87,6 +83,7 @@ export const PROJECTS_CONTENT = {
         { label: "Underrepresented-Group Lift", value: "up to 131%" },
       ],
       technologies: ["Machine Learning", "Fairness in AI", "Face Recognition", "Optimization"],
+      link: "https://github.com/aaryxn-g/UTKFACE-Bias-Detection",
       image: {
         src: "/images/project-fairness.jpg",
         alt: "Demographic Fairness project flowchart",
@@ -101,7 +98,7 @@ export const PROJECTS_CONTENT = {
       title: "PropNet: Graph-Based Misinformation Detection",
       category: "Research",
       tier: "featured",
-      date: "Jan 2026 — Apr 2026",
+      date: "Jan 2026 – Apr 2026",
       tagline: ["Graph-Based", "Misinformation Detection"],
       bullets: [
         "Co-built a hybrid Graph Attention Network that classifies news as real or fake from social-media propagation structure rather than article text, fusing GAT-based propagation-tree embeddings with 7 hand-crafted structural motif features via a learned attention gate.",
@@ -113,7 +110,7 @@ export const PROJECTS_CONTENT = {
         { label: "Graph Baseline", value: "0.725" },
       ],
       technologies: ["Graph Neural Networks", "GAT", "NLP", "Flask", "D3"],
-      link: PROJECT_LINK_PLACEHOLDER,
+      link: "https://github.com/f20230198-art/Graph-Based_Misinfo_detection",
       imageProminence: "large",
       image: {
         src: "/images/project-propnet.jpg",
@@ -129,7 +126,7 @@ export const PROJECTS_CONTENT = {
       title: "Malware Traffic Classification",
       category: "Technical",
       tier: "supporting",
-      date: "Sep 2025 — Dec 2025",
+      date: "Sep 2025 – Dec 2025",
       bullets: [
         "Built an ML pipeline to classify benign and malicious network traffic using CICIDS 2017, CICIDS 2018, and Mendeley datasets; trained and evaluated Random Forest, XGBoost, and SVM models.",
         "Implemented data preprocessing with cleaning, scaling, and feature selection for improved model performance across classification metrics.",
@@ -149,7 +146,7 @@ export const PROJECTS_CONTENT = {
       title: "Optimizing Urban Mobility: Pathfinding in Tokyo Metro Network",
       category: "Software Engineering",
       tier: "supporting",
-      date: "Sep 2024 — Nov 2024",
+      date: "Sep 2024 – Nov 2024",
       bullets: [
         "Built a Java Swing metro navigation app using Dijkstra's Algorithm for shortest-path computation with a real-time GUI; achieved up to 30% faster processing than A* and Bellman-Ford.",
       ],

@@ -17,7 +17,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative scroll-mt-28 px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
+      className="relative scroll-mt-28 px-6 py-16 sm:px-10 sm:py-20 lg:px-16"
     >
       <div className="mx-auto w-full max-w-6xl">
         <Reveal className="flex flex-col gap-6">

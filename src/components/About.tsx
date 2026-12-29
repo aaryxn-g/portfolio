@@ -7,7 +7,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-28 px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
+      className="relative scroll-mt-28 px-6 py-16 sm:px-10 sm:py-20 lg:px-16"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-20">

@@ -21,10 +21,16 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
+const title = "Aaryan Gupta";
+const description =
+  "Portfolio of Aaryan Gupta, a Computer Science undergraduate focused on AI, intelligent systems, data, research, and emerging technology.";
+
 export const metadata: Metadata = {
-  title: "Aaryan Gupta",
-  description:
-    "Portfolio of Aaryan Gupta, a Computer Science undergraduate focused on AI, intelligent systems, data, research, and emerging technology.",
+  metadataBase: new URL("https://portfolio-orpin-theta-96.vercel.app"),
+  title,
+  description,
+  openGraph: { title, description, url: "/", siteName: title, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

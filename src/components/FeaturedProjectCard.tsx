@@ -19,7 +19,7 @@ const GRID_COLS: Record<"default" | "large", string> = {
 // on their true 0-1 scale (no normalization to a max, so the bar length is
 // the value itself, not a relative exaggeration).
 const PROPNET_COMPARISON = [
-  { label: "This Work — ROC-AUC", value: 0.989, highlight: true },
+  { label: "This Work", value: 0.989, highlight: true },
   { label: "BERT", value: 0.973, highlight: false },
   { label: "Graph Baseline", value: 0.725, highlight: false },
 ];

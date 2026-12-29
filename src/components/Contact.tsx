@@ -31,7 +31,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-28 px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
+      className="relative scroll-mt-28 px-6 py-16 sm:px-10 sm:py-20 lg:px-16"
     >
       <div className="mx-auto flex w-full max-w-6xl flex-col">
         <Reveal className="flex flex-col gap-8">

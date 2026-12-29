@@ -47,7 +47,7 @@ export default function PhotoFrame({
             imageClassName={scale ? "" : "transition-transform duration-500 group-hover:scale-[1.02]"}
           />
         ) : (
-          <div className="relative aspect-[4/3] w-full lg:aspect-[5/4]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden lg:aspect-[5/4]">
             <Image
               src={src}
               alt={alt}
@@ -65,7 +65,7 @@ export default function PhotoFrame({
 
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/85 via-background/20 to-transparent p-4"
+          className="border-t border-border bg-background px-4 py-2.5"
         >
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent">{caption}</span>
         </div>

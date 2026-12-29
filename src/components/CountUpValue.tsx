@@ -20,7 +20,7 @@ export default function CountUpValue({
   className,
 }: CountUpValueProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(to);
 
   useEffect(() => {
     const node = ref.current;

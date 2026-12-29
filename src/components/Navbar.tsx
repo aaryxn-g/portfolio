@@ -38,7 +38,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 sm:px-6">
       <nav
         aria-label="Primary"
-        className={`flex w-full max-w-5xl items-center justify-between rounded-full border transition-all duration-300 ${
+        className={`relative z-50 flex w-full max-w-5xl items-center justify-between rounded-full border transition-all duration-300 ${
           scrolled
             ? "border-border bg-background/80 px-5 py-2.5 backdrop-blur-md"
             : "border-transparent bg-transparent px-2 py-3"

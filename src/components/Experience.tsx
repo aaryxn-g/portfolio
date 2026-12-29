@@ -22,7 +22,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative scroll-mt-28 px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
+      className="relative scroll-mt-28 px-6 py-16 sm:px-10 sm:py-20 lg:px-16"
     >
       <div className="mx-auto w-full max-w-6xl">
         <Reveal className="flex flex-col gap-6">
@@ -91,7 +91,7 @@ export default function Experience() {
 
                     <div
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-border bg-background/50 px-3 py-2 backdrop-blur-sm"
+                      className="flex items-center justify-between border-t border-border bg-background px-3 py-2"
                     >
                       <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent">
                         {entry.image.tag}

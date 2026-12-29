@@ -26,7 +26,7 @@ export const EXPERIENCE_CONTENT = {
     {
       id: "bits",
       index: "01",
-      date: "Feb 2025 — Present",
+      date: "Feb 2025 – Present",
       role: "Professional Assistant, Computer Laboratory",
       organization: "BITS Pilani, Dubai Campus",
       bullets: [
@@ -46,7 +46,7 @@ export const EXPERIENCE_CONTENT = {
     {
       id: "jio",
       index: "02",
-      date: "Jun 2025 — Aug 2025",
+      date: "Jun 2025 – Aug 2025",
       role: "Telecom Networking Intern",
       organization: "Reliance Jio Infocomm Limited, Chandigarh",
       bullets: [
