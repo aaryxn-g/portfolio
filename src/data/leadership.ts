@@ -42,7 +42,7 @@ export interface AchievementEntry {
 
 export const LEADERSHIP_CONTENT = {
   sectionLabel: {
-    index: "05",
+    index: "06",
     label: "Leadership & Achievements",
   },
   heading: ["Beyond", "The build"],

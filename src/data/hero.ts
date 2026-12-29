@@ -10,7 +10,7 @@ export const HERO_CONTENT = {
     "I explore machine learning, emerging technology, and technical ideas, turning them into working projects and practical applications.",
   currently: {
     label: "Currently",
-    lines: ["Researching", "Distributed AI", "& Quantum Networks"],
+    lines: ["Researching", "AI for Colorectal", "Cancer Biomarkers"],
   },
   scrollLabel: "Scroll to explore",
   image: {

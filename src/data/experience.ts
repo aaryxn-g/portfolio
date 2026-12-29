@@ -26,13 +26,13 @@ export const EXPERIENCE_CONTENT = {
     {
       id: "bits",
       index: "01",
-      date: "Feb 2025 – Present",
+      date: "Feb 2025 – Jun 2026",
       role: "Professional Assistant, Computer Laboratory",
       organization: "BITS Pilani, Dubai Campus",
       bullets: [
-        "Assist faculty in conducting C programming lab sessions and DBMS lab sessions using MySQL, ensuring a structured and efficient learning environment.",
-        "Guide students through debugging, SQL query writing, and core programming concepts.",
-        "Develop supplementary learning materials to improve student engagement and understanding.",
+        "Assisted faculty in conducting C programming lab sessions and DBMS lab sessions using MySQL, ensuring a structured and efficient learning environment.",
+        "Guided students through debugging, SQL query writing, and core programming concepts.",
+        "Developed supplementary learning materials to improve student engagement and understanding.",
       ],
       image: {
         src: "/images/experience-bits.jpg",

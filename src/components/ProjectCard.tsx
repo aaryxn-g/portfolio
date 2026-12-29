@@ -68,14 +68,16 @@ export default function ProjectCard({ project, total, size = "md" }: ProjectCard
         ) : null}
       </div>
 
-      <ProjectImage
-        src={project.image.src}
-        alt={project.image.alt}
-        caption={project.image.caption}
-        aspectRatio={project.image.aspectRatio}
-        fit={project.image.fit}
-        sizes="(min-width: 768px) 45vw, 100vw"
-      />
+      {project.image ? (
+        <ProjectImage
+          src={project.image.src}
+          alt={project.image.alt}
+          caption={project.image.caption}
+          aspectRatio={project.image.aspectRatio}
+          fit={project.image.fit}
+          sizes="(min-width: 768px) 45vw, 100vw"
+        />
+      ) : null}
     </motion.article>
   );
 }

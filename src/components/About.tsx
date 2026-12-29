@@ -62,6 +62,18 @@ export default function About() {
               ))}
             </Reveal>
 
+            <Reveal delay={200} className="flex flex-col gap-3 border-t border-border pt-8">
+              <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted">{ABOUT_CONTENT.education.label}</p>
+              <p className="text-xl font-medium uppercase tracking-tight text-foreground sm:text-2xl">
+                {ABOUT_CONTENT.education.degree}
+              </p>
+              <p className="text-base text-muted sm:text-lg">{ABOUT_CONTENT.education.school}</p>
+              <p className="flex flex-wrap justify-between gap-x-6 gap-y-1 font-mono text-xs uppercase tracking-[0.15em] text-muted">
+                <span>{ABOUT_CONTENT.education.date}</span>
+                <span className="text-foreground">{ABOUT_CONTENT.education.cgpa}</span>
+              </p>
+            </Reveal>
+
             <Reveal delay={240} className="flex flex-col gap-5 border-t border-border pt-8">
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted">
                 {ABOUT_CONTENT.exploringLabel}

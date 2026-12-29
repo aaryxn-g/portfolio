@@ -20,7 +20,8 @@ export interface ProjectEntry {
   link?: string;
   /** Widens the image column within the featured card for extra visual prominence. */
   imageProminence?: "large";
-  image: {
+  /** Optional: a featured card without an image splits its text across both columns. */
+  image?: {
     src: string;
     alt: string;
     caption: string;
@@ -38,12 +39,25 @@ export const PROJECTS_CONTENT = {
   heading: ["Selected", "Work"],
   projects: [
     {
-      id: "quantum-mas",
+      id: "colorectal-biomarkers",
       index: "01",
+      title: "Identification of Biomarkers in Colorectal Cancer using AI/ML",
+      category: "Research",
+      tier: "featured",
+      date: "Aug 2026 – Present",
+      context: "Lab Research, BITS Pilani Dubai · Supervisor: Dr. Neeru Sood",
+      tagline: ["Biomarkers in", "Colorectal Cancer"],
+      description:
+        "An ongoing lab research project that applies machine learning to gene-expression data to look for biological markers of colorectal cancer. The emphasis is on interpretable models, so that each prediction can be explained and candidate markers can be prioritized for biological follow-up.",
+      technologies: ["Machine Learning", "Bioinformatics", "Gene Expression", "Interpretable AI"],
+    },
+    {
+      id: "quantum-mas",
+      index: "02",
       title: "Quantum Multi-Agent Systems Research",
       category: "Research",
       tier: "featured",
-      date: "2025 – Present",
+      date: "Feb 2026 – Jul 2026",
       context: "Lab Research, BITS Pilani Dubai · Supervisor: Dr. Elakkiya Rajasekar",
       tagline: ["Cross-Layer Quantum", "Agent Coordination"],
       description:
@@ -65,7 +79,7 @@ export const PROJECTS_CONTENT = {
     },
     {
       id: "demographic-fairness",
-      index: "02",
+      index: "03",
       title: "Demographic Fairness in Face Recognition Systems",
       category: "Research",
       tier: "featured",
@@ -83,7 +97,7 @@ export const PROJECTS_CONTENT = {
         { label: "Underrepresented-Group Lift", value: "up to 131%" },
       ],
       technologies: ["Machine Learning", "Fairness in AI", "Face Recognition", "Optimization"],
-      link: "https://github.com/aaryxn-g/UTKFACE-Bias-Detection",
+      link: "https://github.com/aaryxn-g/Mitigating-Demographic-Bias-in-Face-Recognition-Systems",
       image: {
         src: "/images/project-fairness.jpg",
         alt: "Demographic Fairness project flowchart",
@@ -94,7 +108,7 @@ export const PROJECTS_CONTENT = {
     },
     {
       id: "propnet",
-      index: "03",
+      index: "04",
       title: "PropNet: Graph-Based Misinformation Detection",
       category: "Research",
       tier: "featured",
@@ -122,16 +136,16 @@ export const PROJECTS_CONTENT = {
     },
     {
       id: "malware-traffic",
-      index: "04",
+      index: "05",
       title: "Malware Traffic Classification",
       category: "Technical",
       tier: "supporting",
       date: "Sep 2025 – Dec 2025",
       bullets: [
-        "Built an ML pipeline to classify benign and malicious network traffic using CICIDS 2017, CICIDS 2018, and Mendeley datasets; trained and evaluated Random Forest, XGBoost, and SVM models.",
-        "Implemented data preprocessing with cleaning, scaling, and feature selection for improved model performance across classification metrics.",
+        "Built an ML pipeline to tell three spyware variants apart using the Spyware-TIBS dataset (850 samples, 55 behavioral features), comparing Decision Tree, KNN, Naive Bayes, SVM, and Gradient Boosting.",
+        "SVM reached the best accuracy at 82.9%. Also compared five clustering methods on the same data to see how well the variants separate without labels.",
       ],
-      technologies: ["Machine Learning", "Network Security", "Random Forest", "XGBoost", "SVM"],
+      technologies: ["Machine Learning", "Malware Analysis", "SVM", "Gradient Boosting", "Clustering"],
       image: {
         src: "/images/project-malware.jpg",
         alt: "Malware Traffic Classification report visual",
@@ -142,13 +156,13 @@ export const PROJECTS_CONTENT = {
     },
     {
       id: "tokyo-metro",
-      index: "05",
+      index: "06",
       title: "Optimizing Urban Mobility: Pathfinding in Tokyo Metro Network",
       category: "Software Engineering",
       tier: "supporting",
       date: "Sep 2024 – Nov 2024",
       bullets: [
-        "Built a Java Swing metro navigation app using Dijkstra's Algorithm for shortest-path computation with a real-time GUI; achieved up to 30% faster processing than A* and Bellman-Ford.",
+        "Built a Java Swing metro navigation app using Dijkstra's Algorithm for shortest-path computation with a real-time GUI.",
       ],
       technologies: ["Java", "Dijkstra's Algorithm", "Graph Algorithms", "GUI Development"],
       image: {

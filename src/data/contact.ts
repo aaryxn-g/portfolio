@@ -4,7 +4,7 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/aaryan-gupta-4a4b9028a/
 
 export const CONTACT_CONTENT = {
   sectionLabel: {
-    index: "06",
+    index: "07",
     label: "Contact",
   },
   heading: ["Let's build", "Something", "Interesting."],
