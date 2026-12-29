@@ -19,7 +19,7 @@ export default function Hero() {
               <span className="block">{lastName}</span>
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-foreground sm:text-xl">{description}</p>
-            <p className="mt-4 max-w-xl font-display text-xl italic leading-relaxed text-accent sm:text-[1.4rem]">{now}</p>
+            <p className="mt-4 max-w-xl font-display text-xl leading-relaxed text-accent sm:text-[1.4rem]">{now}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4 sm:gap-x-7 text-base font-medium">
               <a

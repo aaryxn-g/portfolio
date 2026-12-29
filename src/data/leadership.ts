@@ -17,7 +17,7 @@ export const ACHIEVEMENTS = [
     id: "ieee-sustainathon",
     place: "1st",
     name: "IEEE BPDC Sustainathon",
-    meta: "Sep 2025",
+    meta: "BITS Pilani Dubai, Sep 2025",
     text: "A prototype that recognizes wildlife species from sound and shows the health of their habitat.",
   },
   {
@@ -29,12 +29,10 @@ export const ACHIEVEMENTS = [
   },
 ];
 
-/** Widths are in proportion to each photo, so the row lines up at one height. */
-export const ACHIEVEMENT_PHOTOS = [
-  { src: "/images/achievement-alibaba.jpg", alt: "Aaryan and two teammates with certificates at the Alibaba Cloud hackathon", ratio: 1280 / 853 },
-  { src: "/images/achievement-ieee.jpg", alt: "Aaryan presenting at the IEEE Sustainathon", ratio: 720 / 600 },
-  { src: "/images/achievement-spandan.jpg", alt: "The team presenting market research online for SPANDAN", ratio: 1280 / 464 },
-];
+export const ACHIEVEMENT_PHOTO = {
+  src: "/images/achievement-alibaba.jpg",
+  alt: "Aaryan and two teammates with certificates at the Alibaba Cloud hackathon",
+};
 
 export const LEADERSHIP = [
   {

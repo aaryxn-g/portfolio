@@ -5,17 +5,19 @@ import { ABOUT_CONTENT } from "@/data/about";
 export default function About() {
   return (
     <Section id="about" title="About">
-      <div className="mt-10 grid gap-10 sm:mt-14 md:grid-cols-[minmax(0,17rem)_1fr] md:items-center md:gap-14 lg:gap-20">
-        <div className="photo relative aspect-square w-full md:aspect-[4/5]">
-          <Image
-            src={ABOUT_CONTENT.image.src}
-            alt={ABOUT_CONTENT.image.alt}
-            fill
-            sizes="(min-width: 768px) 17rem, 90vw"
-            className="object-cover"
-            style={{ objectPosition: "50% 28%" }}
-          />
-        </div>
+      <div className="mt-10 grid gap-10 sm:mt-14 md:grid-cols-[18rem_1fr] md:items-center md:gap-12 lg:items-start lg:grid-cols-[23rem_1fr] lg:gap-16">
+        <figure>
+          <div className="photo relative aspect-[6/5] w-full">
+            <Image
+              src={ABOUT_CONTENT.image.src}
+              alt={ABOUT_CONTENT.image.alt}
+              fill
+              sizes="(min-width: 1024px) 23rem, (min-width: 768px) 18rem, 90vw"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="mt-3 text-[0.9375rem] text-muted">{ABOUT_CONTENT.image.caption}</figcaption>
+        </figure>
         <div>
           <div className="flex max-w-3xl flex-col gap-4 text-lg leading-relaxed text-foreground sm:text-xl">
             {ABOUT_CONTENT.paragraphs.map((text, i) => (

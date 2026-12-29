@@ -26,10 +26,10 @@ export const PROJECTS: Record<"propnet" | "fairness" | "quantum" | "biomarkers" 
     title: "Making a face classifier fairer",
     meta: "Lab research with Prof. Shivang Agarwal, Jul 2025 to Jan 2026",
     paragraphs: [
-      "Trained the usual way on the UTKFace dataset, the model got 90% of Caucasian faces right but only 26% of African American faces.",
-      "I built a training pipeline with balanced sampling, a constraint that evens out error rates, and a minimum accuracy for every group. All five groups improved, and the widest gap fell from 69 points to 45. That gap is still large, and closing it further is the open problem.",
+      "This model sorts faces into the five racial groups labelled in the UTKFace dataset. Trained the usual way, it got 90% of Caucasian faces right but only 26% of African American faces.",
+      "I built a training pipeline with balanced sampling, a penalty for uneven accuracy between groups, and a minimum accuracy for every group. All five groups improved, and the widest gap fell from 69 points to 45. That gap is still large, and closing it further is the open problem.",
     ],
-    technologies: "Deep learning, constrained optimization, equalized odds",
+    technologies: "Deep learning, constrained optimization, algorithmic fairness",
     link: {
       label: "Fairness project on GitHub",
       href: "https://github.com/aaryxn-g/Mitigating-Demographic-Bias-in-Face-Recognition-Systems",
@@ -59,7 +59,7 @@ export const PROJECTS: Record<"propnet" | "fairness" | "quantum" | "biomarkers" 
     title: "Telling spyware variants apart",
     meta: "Team project, Sep to Dec 2025",
     paragraphs: [
-      "We compared five classifiers on 850 samples from three spyware variants. The most accurate model was a poor choice: SVM reached 82.9% but caught only 1 of the 30 test samples of the rarest variant.",
+      "We compared five classifiers on 850 samples from three spyware variants. The most accurate model was a poor choice: SVM reached 82.9% but caught only 1 of the 30 test samples of the rarest variant. Naive Bayes caught 26 of them, but was right only 65.9% of the time overall.",
     ],
     technologies: "scikit-learn, classification, clustering",
     link: { label: "Spyware project on GitHub", href: "https://github.com/aaryxn-g/Malware-Traffic-Classification" },
@@ -67,11 +67,11 @@ export const PROJECTS: Record<"propnet" | "fairness" | "quantum" | "biomarkers" 
   metro: {
     id: "tokyo-metro",
     title: "Tokyo Metro route finder",
-    meta: "Java desktop app, Sep to Nov 2024",
+    meta: "Team project, Sep to Nov 2024",
     paragraphs: [
-      "Pick two stations and the app draws a route between them. It chooses each next stop by track distance, distance left to the destination and a penalty for changing lines. That makes it quick, though the route isn't always the shortest one.",
+      "Our desktop app lets you pick two stations and draws a route between them. It chooses each next stop by track distance, distance left to the destination and a penalty for changing lines. That makes it quick, though the route isn't always the shortest one.",
     ],
     technologies: "Java, Swing, graph search",
-    link: { label: "Metro app on GitHub", href: "https://github.com/aaryxn-g/Metro-Tokyo" },
+    link: { label: "Team repository on GitHub", href: "https://github.com/Spideraarish/Metro-Tokyo" },
   },
 };

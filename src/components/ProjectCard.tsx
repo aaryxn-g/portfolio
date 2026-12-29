@@ -16,7 +16,7 @@ export default function ProjectCard({ project, children, stacked = false }: Proj
         stacked ? "" : "lg:grid-cols-2 lg:items-start lg:gap-16"
       }`}
     >
-      <div className={children ? undefined : "lg:contents"}>
+      <div className={children || stacked ? undefined : "lg:contents"}>
         <div>
           <h3
             className={`font-display font-medium leading-tight tracking-tight text-foreground ${
@@ -25,10 +25,10 @@ export default function ProjectCard({ project, children, stacked = false }: Proj
           >
             {project.title}
           </h3>
-          <p className="mt-2 font-display text-lg italic text-muted">{project.meta}</p>
+          <p className="mt-2 text-base text-muted">{project.meta}</p>
         </div>
         <div>
-          <div className={`flex max-w-2xl flex-col gap-4 text-[1.0625rem] leading-relaxed text-foreground/90 ${children ? "mt-5" : "mt-5 lg:mt-1"}`}>
+          <div className={`flex max-w-2xl flex-col gap-4 text-[1.0625rem] leading-relaxed text-foreground/90 ${children || stacked ? "mt-5" : "mt-5 lg:mt-1"}`}>
             {project.paragraphs.map((text) => (
               <p key={text}>{text}</p>
             ))}

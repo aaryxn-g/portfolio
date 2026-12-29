@@ -15,7 +15,7 @@ export default function Experience() {
               <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-foreground sm:text-[1.75rem]">
                 {entry.role}
               </h3>
-              <p className="mt-2 font-display text-lg italic text-muted">
+              <p className="mt-2 text-base text-muted">
                 {entry.organization}, {entry.date}
               </p>
               <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-foreground/90">{entry.text}</p>

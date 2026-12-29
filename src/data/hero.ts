@@ -6,8 +6,8 @@ export const HERO_CONTENT = {
   now: "Right now I'm researching biomarkers for colorectal cancer.",
   highlights: [
     { value: "0.989", text: "ROC-AUC for PropNet, a misinformation detector", href: "#propnet" },
-    { value: "26% to 61%", text: "accuracy for African American faces after fairness-aware training", href: "#demographic-fairness" },
-    { value: "2 first places", text: "and two more podiums in UAE competitions", href: "#achievements" },
+    { value: "26% to 61%", text: "accuracy on African American faces after retraining a biased classifier", href: "#demographic-fairness" },
+    { value: "2 first places", text: "and two more podiums, including the Alibaba Cloud AI Hackathon UAE", href: "#achievements" },
   ],
   image: {
     src: "/images/hero.jpg",

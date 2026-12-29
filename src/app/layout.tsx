@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, IBM_Plex_Sans } from "next/font/google";
+import { SITE_URL } from "@/data/site";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -20,7 +21,7 @@ const description =
   "Final-year computer science student at BITS Pilani Dubai. Research and projects in misinformation detection, fair face classification, quantum networks and cancer biomarkers.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-orpin-theta-96.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title,
   description,
   openGraph: { title, description, url: "/", siteName: "Aaryan Gupta", type: "website" },

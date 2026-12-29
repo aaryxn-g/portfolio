@@ -14,12 +14,3 @@ export const PROPNET = [
   { model: "Random forest", note: "structure only", mean: 0.795, std: 0.011 },
   { model: "Graph network", note: "graph only", mean: 0.725, std: 0.146 },
 ];
-
-/** Test set of 170 samples, 30 of them Variant 1. From Classification_Results_5Methods in the repo. */
-export const MALWARE = [
-  { model: "SVM", accuracy: 82.9, variant1: 1 },
-  { model: "K-nearest neighbors", accuracy: 81.2, variant1: 11 },
-  { model: "Gradient boosting", accuracy: 80.0, variant1: 7 },
-  { model: "Decision tree", accuracy: 78.8, variant1: 14 },
-  { model: "Naive Bayes", accuracy: 65.9, variant1: 26 },
-];
