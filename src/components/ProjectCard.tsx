@@ -24,7 +24,7 @@ export default function ProjectCard({ project, children, stacked = false }: Proj
         >
           {project.title}
         </h3>
-        <p className="mt-2 text-base text-muted">{project.meta}</p>
+        <p className="mt-2 font-display text-lg italic text-muted">{project.meta}</p>
         <div className="mt-5 flex max-w-xl flex-col gap-4 text-[1.0625rem] leading-relaxed text-foreground/90">
           {project.paragraphs.map((text) => (
             <p key={text}>{text}</p>

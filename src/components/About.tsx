@@ -6,7 +6,7 @@ export default function About() {
   return (
     <Section id="about" title="About">
       <div className="mt-10 grid gap-10 sm:mt-14 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 lg:gap-20">
-        <div className="relative aspect-[4/5] w-[70%] md:w-full">
+        <div className="photo relative aspect-[4/5] w-[70%] md:w-full">
           <Image
             src={ABOUT_CONTENT.image.src}
             alt={ABOUT_CONTENT.image.alt}
@@ -18,8 +18,10 @@ export default function About() {
         </div>
         <div>
           <div className="flex max-w-2xl flex-col gap-4 text-lg leading-relaxed text-foreground sm:text-xl">
-            {ABOUT_CONTENT.paragraphs.map((text) => (
-              <p key={text}>{text}</p>
+            {ABOUT_CONTENT.paragraphs.map((text, i) => (
+              <p key={text} className={i === 0 ? "font-display text-[1.45rem] leading-snug sm:text-[1.8rem]" : "text-muted"}>
+                {text}
+              </p>
             ))}
           </div>
           <dl className="mt-10">

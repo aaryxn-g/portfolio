@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ChartReveal from "@/components/ChartReveal";
 import FairnessChart from "@/components/FairnessChart";
 import ProjectCard from "@/components/ProjectCard";
 import PropNetChart from "@/components/PropNetChart";
@@ -11,11 +12,15 @@ export default function Projects() {
     <Section id="projects" title="Selected work">
       <div className="mt-10 flex flex-col gap-16 sm:mt-14 sm:gap-20">
         <ProjectCard project={PROJECTS.propnet}>
-          <PropNetChart />
+          <ChartReveal>
+            <PropNetChart />
+          </ChartReveal>
         </ProjectCard>
 
         <ProjectCard project={PROJECTS.fairness}>
-          <FairnessChart />
+          <ChartReveal>
+            <FairnessChart />
+          </ChartReveal>
         </ProjectCard>
 
         <ProjectCard project={PROJECTS.quantum}>

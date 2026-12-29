@@ -15,12 +15,12 @@ export default function Experience() {
               <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-foreground sm:text-[1.75rem]">
                 {entry.role}
               </h3>
-              <p className="mt-2 text-base text-muted">
+              <p className="mt-2 font-display text-lg italic text-muted">
                 {entry.organization}, {entry.date}
               </p>
               <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-foreground/90">{entry.text}</p>
             </div>
-            <div className="relative aspect-[4/3] w-full sm:aspect-square">
+            <div className="photo relative aspect-[4/3] w-full sm:aspect-square">
               <Image
                 src={entry.image.src}
                 alt={entry.image.alt}

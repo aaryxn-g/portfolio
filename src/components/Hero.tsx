@@ -19,7 +19,7 @@ export default function Hero() {
               <span className="block">{lastName}</span>
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-foreground sm:text-xl">{description}</p>
-            <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{now}</p>
+            <p className="mt-4 max-w-xl font-display text-xl italic leading-relaxed text-accent sm:text-[1.4rem]">{now}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 text-base font-medium">
               <a
@@ -53,9 +53,9 @@ export default function Hero() {
             <li key={item.href}>
               <a
                 href={item.href}
-                className="group grid gap-x-8 border-t border-border py-4 sm:grid-cols-[14rem_1fr] sm:items-baseline"
+                className="group grid gap-x-8 border-t border-border py-4 transition-colors duration-300 hover:bg-accent/10 sm:grid-cols-[14rem_1fr] sm:items-baseline"
               >
-                <span className="font-display text-2xl text-accent">{item.value}</span>
+                <span className="font-display text-2xl italic text-accent sm:text-[1.75rem]">{item.value}</span>
                 <span className="text-lg text-foreground decoration-1 underline-offset-4 group-hover:underline">{item.text}</span>
               </a>
             </li>

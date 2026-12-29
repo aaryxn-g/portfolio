@@ -7,7 +7,7 @@ export default function Section({ id, title, children }: { id: string; title: st
       <div className="mx-auto w-full max-w-6xl">
         <h2
           id={`${id}-title`}
-          className="font-display text-[clamp(2.25rem,5vw,3.75rem)] font-medium leading-none tracking-tight text-foreground"
+          className="font-display text-[clamp(2.5rem,5.6vw,4.25rem)] font-normal italic leading-none tracking-tight text-foreground"
         >
           {title}
         </h2>

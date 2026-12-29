@@ -7,6 +7,19 @@ import { BRAND_NAME, NAV_LINKS } from "@/data/navigation";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [active, setActive] = useState("");
+
+  // Mark the section that is currently in the middle of the screen.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    document.querySelectorAll("main > section[id]").forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
@@ -56,7 +69,8 @@ export default function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-[0.9375rem] text-muted transition-colors duration-200 hover:text-foreground"
+                aria-current={active === link.href ? "true" : undefined}
+                className="text-[0.9375rem] text-muted transition-colors duration-200 hover:text-foreground aria-[current]:text-accent"
               >
                 {link.label}
               </a>
@@ -66,7 +80,8 @@ export default function Navbar() {
 
         <a
           href={contactLink.href}
-          className="hidden text-[0.9375rem] text-muted transition-colors duration-200 hover:text-foreground md:block"
+          aria-current={active === contactLink.href ? "true" : undefined}
+          className="hidden text-[0.9375rem] text-muted transition-colors duration-200 hover:text-foreground aria-[current]:text-accent md:block"
         >
           {contactLink.label}
         </a>
